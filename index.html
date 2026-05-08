@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap de Skills de IA — No Desarrolladores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f1623;
+    --bg-card: #1a2133;
+    --bg-card-hover: #1f2840;
+    --text-primary: #f0f4ff;
+    --text-secondary: #8a97b8;
+    --text-muted: #5a6480;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .hero {
+    padding: 64px 48px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #4ecdc4;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 560px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+
+  .badge-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  .badge {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid;
+  }
+
+  .badge-blue { color: #60a5fa; border-color: rgba(96,165,250,0.3); background: rgba(96,165,250,0.08); }
+  .badge-pink { color: #f472b6; border-color: rgba(244,114,182,0.3); background: rgba(244,114,182,0.08); }
+  .badge-amber { color: #fbbf24; border-color: rgba(251,191,36,0.3); background: rgba(251,191,36,0.08); }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 48px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 0 48px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    .grid { grid-template-columns: 1fr; padding: 0 20px 60px; }
+    .hero { padding: 40px 20px 32px; }
+    .divider { margin: 24px 20px; }
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: transform 0.2s ease, background 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .card:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-2px);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .num {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+  }
+
+  .card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card ul li {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .card ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .card ul li strong {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .card-icon {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    opacity: 0.7;
+  }
+
+  .chip {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-top: 6px;
+    margin-right: 4px;
+  }
+
+  /* Color themes per card */
+  .t-cyan::before { background: linear-gradient(90deg, #06b6d4, #0ea5e9); }
+  .t-cyan .num { background: rgba(6,182,212,0.15); color: #06b6d4; }
+  .t-cyan .card ul li::before { background: #06b6d4; }
+
+  .t-purple::before { background: linear-gradient(90deg, #a78bfa, #8b5cf6); }
+  .t-purple .num { background: rgba(167,139,250,0.15); color: #a78bfa; }
+  .t-purple .card ul li::before { background: #a78bfa; }
+
+  .t-green::before { background: linear-gradient(90deg, #34d399, #10b981); }
+  .t-green .num { background: rgba(52,211,153,0.15); color: #34d399; }
+  .t-green .card ul li::before { background: #34d399; }
+
+  .t-yellow::before { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+  .t-yellow .num { background: rgba(251,191,36,0.15); color: #fbbf24; }
+  .t-yellow .card ul li::before { background: #fbbf24; }
+
+  .t-pink::before { background: linear-gradient(90deg, #f472b6, #ec4899); }
+  .t-pink .num { background: rgba(244,114,182,0.15); color: #f472b6; }
+  .t-pink .card ul li::before { background: #f472b6; }
+
+  .t-orange::before { background: linear-gradient(90deg, #fb923c, #f97316); }
+  .t-orange .num { background: rgba(251,146,60,0.15); color: #fb923c; }
+  .t-orange .card ul li::before { background: #fb923c; }
+
+  .t-red::before { background: linear-gradient(90deg, #f87171, #ef4444); }
+  .t-red .num { background: rgba(248,113,113,0.15); color: #f87171; }
+  .t-red .card ul li::before { background: #f87171; }
+
+  .t-teal::before { background: linear-gradient(90deg, #2dd4bf, #14b8a6); }
+  .t-teal .num { background: rgba(45,212,191,0.15); color: #2dd4bf; }
+  .t-teal .card ul li::before { background: #2dd4bf; }
+
+  /* SVG icons */
+  svg.icon { display: block; }
+
+  .footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+
+  .footer span { color: var(--text-secondary); }
+
+  .vs-tag {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .vs-tag::before {
+    content: '↔';
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="label">Equipo No Desarrolladores · Administrativo, Diseño, PO, Dirección</p>
+  <h1>Roadmap de Skills de IA</h1>
+  <p class="subtitle">Conocimientos y ejercicios obligatorios para dominar la IA sin escribir código. Adaptado para perfiles de gestión, diseño, operaciones y estrategia, con la IA como centro del trabajo diario.</p>
+  <div class="badge-row">
+    <span class="badge badge-blue">9 módulos</span>
+    <span class="badge badge-pink">Sin código requerido</span>
+    <span class="badge badge-amber">Práctica aplicada</span>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="grid">
+
+  <!-- Card 1 -->
+  <div class="t-cyan">
+    <div class="card">
+      <div class="card-header">
+        <div class="num">1</div>
+        <div class="card-title">Fundamentos y herramientas base</div>
+      </div>
+      <ul>
+        <li>Crear una cuenta en <strong>Claude.ai</strong> o <strong>ChatGPT</strong>, configurarla y entender sus planes, límites y permisos.</li>
+        <li>Instalar y usar la app móvil del asistente IA de tu elección para tenerlo siempre disponible en reuniones, correos y decisiones rápidas.</li>
+        <li>Entender la diferencia entre usar el <strong>plan suscrito</strong> (tú) vs. cómo el equipo de dev lo usa <strong>vía API</strong> (en productos internos).</li>
+        <li><strong>Ejercicio práctico:</strong> crear tu "manual personal de IA" con 5 tareas diarias, 5 datos que no debes compartir y 5 prompts reutilizables.</li>
+      </ul>
+      <div class="vs-tag">Equivalente dev: Instalar y entender OpenClaw + API vs. plan</div>
+      <div class="card-icon">
+        <svg class="icon" width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="10" width="40" height="28" rx="4" stroke="#06b6d4" stroke-width="1.8" fill="none"/>
+          <line x1="6" y1="20" x2="46" y2="20" stroke="#06b6d4" stroke-width="1.4"/>
+          <circle cx="12" cy="15" r="2" fill="#06b6d4"/>
+          <circle cx="19" cy="15" r="2" fill="#06b6d4" opacity="0.5"/>
+          <circle cx="26" cy="15" r="2" fill="#06b6d4" opacity="0.3"/>
+          <line x1="18" y1="42" x2="34" y2="42" stroke="#06b6d4" stroke-width="2" stroke-linecap="round"/>
+          <line x1="26" y1="38" x2="26" y2="42" stroke="#06b6d4" stroke-width="1.8"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="t-purple">
+    <div class="card">
+      <div class="card-header">
+        <div class="num">2</div>
+        <div class="card-title">Búsqueda inteligente y gestión del conocimiento</div>
+      </div>
+      <ul>
+        <li><strong>Concepto clave:</strong> cómo la IA "lee" y encuentra información dentro de documentos (PDFs, wikis, bases de conocimiento).</li>
+        <li><strong>Ejercicio:</strong> subir documentos propios (reportes, políticas, manuales) a <strong>NotebookLM</strong> o <strong>Claude Projects</strong> y hacerle preguntas.</li>
+        <li>Construir un "<strong>asistente de consulta interna</strong>" que responda preguntas usando los documentos del equipo.</li>
+        <li><strong>Ejercicio práctico:</strong> pedirle a la IA un glosario de términos internos, riesgos, responsables y próximos pasos a partir de 3 documentos reales.</li>
+      </ul>
+      <div class="vs-tag">Equivalente dev: Bases vectoriales, RAG, embeddings, DB vectorial</div>
+      <div class="card-icon">
+        <svg class="icon" width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="26" cy="22" rx="14" ry="6" stroke="#a78bfa" stroke-width="1.8" fill="none"/>
+          <ellipse cx="26" cy="28" rx="14" ry="6" stroke="#a78bfa" stroke-width="1.8" fill="none" opacity="0.6"/>
+          <ellipse cx="26" cy="34" rx="14" ry="6" stroke="#a78bfa" stroke-width="1.8" fill="none" opacity="0.3"/>
+          <line x1="12" y1="22" x2="12" y2="34" stroke="#a78bfa" stroke-width="1.8"/>
+          <line x1="40" y1="22" x2="40" y2="34" stroke="#a78bfa" stroke-width="1.8"/>
+          <circle cx="38" cy="38" r="6" stroke="#a78bfa" stroke-width="1.5" fill="none"/>
+          <line x1="42.2" y1="42.2" x2="46" y2="46" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="t-green">
+    <div class="card">
+      <div class="card-header">
+        <div class="num">3</div>
+        <div class="card-title">Claude coworker, extensiones y Codex con plugins</div>
+      </div>
+      <ul>
+        <li>Usar <strong>Claude como coworker</strong>: pedirle que investigue, compare, redacte, revise y convierta información en decisiones accionables.</li>
+        <li>Entender <strong>extensiones, conectores y MCP</strong>: formas de darle acceso controlado a herramientas como Drive, Slack, GitHub, Figma, calendarios, hojas y bases de conocimiento.</li>
+        <li>Usar <strong>Codex con plugins</strong> para trabajar con documentos, presentaciones, hojas de cálculo, navegador, GitHub, diseño o tareas repetibles sin escribir código directamente.</li>
+        <li><strong>Caso concreto:</strong> pedir en lenguaje natural "revisa este documento, extrae acciones, crea una tabla de seguimiento y prepara un correo para el equipo".</li>
+        <li><strong>Ejercicio práctico:</strong> diseñar un flujo de trabajo de 4 pasos donde Claude o Codex actúe como compañero operativo: entrada, análisis, salida y revisión humana.</li>
+      </ul>
+      <div class="vs-tag">Equivalente dev: MCP, tools, conectores, permisos y agentes con contexto</div>
+      <div class="card-icon">
+        <svg class="icon" width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10" cy="26" r="5" stroke="#34d399" stroke-width="1.8" fill="none"/>
+          <circle cx="26" cy="10" r="5" stroke="#34d399" stroke-width="1.8" fill="none"/>
+          <circle cx="42" cy="26" r="5" stroke="#34d399" stroke-width="1.8" fill="none"/>
+          <circle cx="26" cy="42" r="5" stroke="#34d399" stroke-width="1.8" fill="none"/>
+          <circle cx="26" cy="26" r="5" fill="#34d399" fill-opacity="0.2" stroke="#34d399" stroke-width="1.8"/>
+          <line x1="15" y1="26" x2="21" y2="26" stroke="#34d399" stroke-width="1.5"/>
+          <line x1="31" y1="26" x2="37" y2="26" stroke="#34d399" stroke-width="1.5"/>
+          <line x1="26" y1="15" x2="26" y2="21" stroke="#34d399" stroke-width="1.5"/>
+          <line x1="26" y1="31" x2="26" y2="37" stroke="#34d399" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 4 -->
+  <div class="t-yellow">
+    <div class="card">
+      <div class="card-header">
+        <div class="num">4</div>
+        <div class="card-title">Prompt engineering y flujos de trabajo con IA</div>
+      </div>
+      <ul>
+        <li>Aprender a escribir <strong>prompts efectivos</strong>: contexto, rol, formato, restricciones, ejemplos y criterio de calidad.</li>
+        <li>Usar <strong>Custom Instructions</strong> o <strong>System Prompts</strong> para adaptar el asistente a tus tareas habituales y tono de comunicación.</li>
+        <li>Construir un <strong>flujo de trabajo propio</strong>: por ejemplo, redactar briefs, resumir reuniones o generar reportes con una estructura definida.</li>
+        <li>Entender términos básicos: <strong>prompt</strong>, contexto, tokens, alucinación, iteración, agente, tool y revisión humana.</li>
+        <li><strong>Ejercicio práctico:</strong> convertir una tarea repetitiva en una plantilla de prompt con entrada, pasos, formato de salida y checklist de validación.</li>
+      </ul>
+      <div class="vs-tag">Equivalente dev: OpenAI SDK + Tools + MCP con frontend propio</div>
+      <div class="card-icon">
+        <svg class="icon" width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="36" height="24" rx="4" stroke="#fbbf24" stroke-width="1.8" fill="none"/>
+          <circle cx="14" cy="16" r="1.5" fill="#fbbf24" opacity="0.5"/>
+          <circle cx="19" cy="16" r="1.5" fill="#fbbf24" opacity="0.5"/>
+          <circle cx="24" cy="16" r="1.5" fill="#fbbf24" opacity="0.5"/>
+          <line x1="14" y1="22" x2="38" y2="22" stroke="#fbbf24" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="14" y1="27" x2="30" y2="27" stroke="#fbbf24" stroke-width="1.3" stroke-linecap="round"/>
+          <polyline points="28,36 28,44 44,44" stroke="#fbbf24" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="44" cy="44" r="3" fill="#fbbf24" fill-opacity="0.3" stroke="#fbbf24" stroke-width="1.4"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 5 -->
+  <div class="t-pink">
+    <div class="card">
+      <div class="card-header">
+        <div class="num">5</div>
+        <div class="card-title">Seguridad, privacidad y uso responsable de IA</div>
+      </div>
+      <ul>
+        <li><strong>Prompt injection</strong> y cómo identificar respuestas manipuladas, fabricadas o demasiado seguras sin evidencia.</li>
+        <li>Qué datos <strong>nunca deben compartirse</strong> con una IA pública: datos de clientes, contratos, credenciales, información legal o financiera sensible.</li>
+        <li><strong>PII handling:</strong> cómo anonimizar información antes de pasarla a un modelo y cómo pedir salidas sin exponer datos.</li>
+        <li>Políticas de uso aceptable en herramientas de IA para el trabajo (<strong>qué sí y qué no</strong> está permitido en la empresa).</li>
+        <li><strong>Ejercicio práctico:</strong> tomar un correo con datos sensibles, anonimizarlo y pedirle a la IA un resumen, una respuesta y una lista de riesgos.</li>
+      </ul>
+      <div class="vs-tag">Equivalente dev: Seguridad en aplicaciones con IA</div>
+      <div class="card-icon">
+        <svg class="icon" width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M26 8 L40 14 L40 26 C40 34 33 40 26 44 C19 40 12 34 12 26 L12 14 Z" stroke="#f472b6" stroke-width="1.8" fill="none"/>
+          <polyline points="20,26 24,30 32,22" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 6 -->
+  <div class="t-orange">
+    <div class="card">
+      <div class="card-header">
+        <div class="num">6</div>
+        <div class="card-title">Selección y comparación de modelos de IA</div>
+      </div>
+      <ul>
+        <li>Cuándo usar cada modelo según la tarea: <strong>Claude</strong>, <strong>GPT</strong>, <strong>Gemini</strong> o modelos locales, según análisis, escritura, búsqueda, velocidad o privacidad.</li>
+        <li>Trade-offs de <strong>costo / velocidad / calidad</strong>: qué importa más según el tipo de trabajo.</li>
+        <li><strong>Fine-tuning vs. RAG vs. prompt engineering</strong>: entender conceptualmente cuándo aplica cada enfoque, sin necesidad de implementarlo.</li>
+        <li><strong>Ejercicio práctico:</strong> resolver la misma tarea con dos asistentes, comparar respuesta, costo percibido, claridad, errores y utilidad para negocio.</li>
+      </ul>
+      <div class="vs-tag">Equivalente dev: Selección y comparación de modelos (idéntico)</div>
+      <div class="card-icon">
+        <svg class="icon" width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="26" y1="14" x2="26" y2="38" stroke="#fb923c" stroke-width="2" stroke-linecap="round"/>
+          <line x1="10" y1="26" x2="42" y2="26" stroke="#fb923c" stroke-width="2" stroke-linecap="round"/>
+          <rect x="10" y="14" width="12" height="12" rx="2" stroke="#fb923c" stroke-width="1.6" fill="none"/>
+          <rect x="30" y="26" width="12" height="12" rx="2" stroke="#fb923c" stroke-width="1.6" fill="none" opacity="0.6"/>
+          <circle cx="36" cy="18" r="5" stroke="#fb923c" stroke-width="1.6" fill="none" opacity="0.4"/>
+          <circle cx="16" cy="34" r="5" stroke="#fb923c" stroke-width="1.6" fill="none" opacity="0.4"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 7 -->
+  <div class="t-red">
+    <div class="card">
+      <div class="card-header">
+        <div class="num">7</div>
+        <div class="card-title">Entender el costo de usar IA en proyectos</div>
+      </div>
+      <ul>
+        <li>Aprender a leer y estimar el <strong>costo por consulta</strong> cuando se usa la API: tokens de entrada, salida, contexto y uso de herramientas.</li>
+        <li>Usar calculadoras existentes (<strong>OpenAI Tokenizer</strong>, <strong>Anthropic pricing</strong>) para estimar gasto antes de aprobar un proyecto de IA.</li>
+        <li>Entender cómo el <strong>volumen de uso</strong> afecta el costo: carga inicial de documentos vs. consultas recurrentes a una base de conocimiento.</li>
+        <li>Poder <strong>evaluar propuestas de proveedores</strong> de IA y hacer las preguntas correctas sobre costos operativos, seguridad y mantenimiento.</li>
+        <li><strong>Ejercicio práctico:</strong> armar una mini ficha de negocio con usuarios esperados, tareas mensuales, riesgo, beneficio y costo aproximado.</li>
+      </ul>
+      <div class="vs-tag">Equivalente dev: Calculadora de costo de tokens (construirla vs. usarla)</div>
+      <div class="card-icon">
+        <svg class="icon" width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="8" width="28" height="36" rx="4" stroke="#f87171" stroke-width="1.8" fill="none"/>
+          <line x1="18" y1="18" x2="34" y2="18" stroke="#f87171" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="20" cy="26" r="2" fill="#f87171" opacity="0.7"/>
+          <circle cx="26" cy="26" r="2" fill="#f87171" opacity="0.7"/>
+          <circle cx="32" cy="26" r="2" fill="#f87171" opacity="0.7"/>
+          <circle cx="20" cy="32" r="2" fill="#f87171" opacity="0.5"/>
+          <circle cx="26" cy="32" r="2" fill="#f87171" opacity="0.5"/>
+          <circle cx="32" cy="32" r="2" fill="#f87171" opacity="0.9"/>
+          <circle cx="20" cy="38" r="2" fill="#f87171" opacity="0.3"/>
+          <circle cx="26" cy="38" r="2" fill="#f87171" opacity="0.3"/>
+          <circle cx="32" cy="38" r="2" fill="#f87171" opacity="0.3"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 8 -->
+  <div class="t-teal">
+    <div class="card">
+      <div class="card-header">
+        <div class="num">8</div>
+        <div class="card-title">Asistente de voz e IA multimodal en el trabajo</div>
+      </div>
+      <ul>
+        <li>Activar y usar el <strong>modo de voz</strong> de Claude o ChatGPT para dictar tareas, hacer consultas y evaluar si el hablarle a la IA optimiza mi tiempo.</li>
+        <li>Explorar el uso de IA para <strong>transcribir y resumir reuniones</strong> en tiempo real, aprende a activar el transcript en las reuniones, descárgalo y pásalo a una IA para que puedas conversar sobre lo dicho en la reunión, pedir resumen, acuerdos, etc.</li>
+        <li>Interactuar con el asistente por <strong>imágenes/capturas</strong> y pedirle que analice las situaciones que ve en las imágenes, envía imágenes con texto y que los extraiga, toma una captura de un sitio web y pídele que te la haga igual (importante darle un buen prompt para un mejor resultado).</li>
+        <li>En <strong>Gemini</strong> selecciona "<strong>Crear música</strong>" y pídele que te cree la música con el ritmo, sentimiento, etc. que a ti te gustaría escuchar.</li>
+        <li>Aprovecha ya que estás en <strong>Gemini</strong> y manda algunas imágenes, ya sean personales o de terceros, y pídele que te genere una escena, la que tú decidas.</li>
+      </ul>
+      <div class="vs-tag">Equivalente dev: Asistente de voz sobre chat existente (usar vs. construir)</div>
+      <div class="card-icon">
+        <svg class="icon" width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="8" width="12" height="20" rx="6" stroke="#2dd4bf" stroke-width="1.8" fill="none"/>
+          <path d="M12 26 C12 36 40 36 40 26" stroke="#2dd4bf" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <line x1="26" y1="36" x2="26" y2="44" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="20" y1="44" x2="32" y2="44" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="8" y1="26" x2="10" y2="22" stroke="#2dd4bf" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>
+          <line x1="44" y1="26" x2="42" y2="22" stroke="#2dd4bf" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 9 -->
+  <div class="t-cyan">
+    <div class="card">
+      <div class="card-header">
+        <div class="num">9</div>
+        <div class="card-title">Ofimática con IA: Excel, Docs y Sheets</div>
+      </div>
+      <ul>
+        <li>Integrar <strong>Claude con Excel</strong>, entender sus ventajas, probar su uso y aplicarlo a tareas reales de análisis, limpieza, explicación y organización de datos.</li>
+        <li>Si no cuentas con una suscripción pro de <strong>$20.00</strong>, puedes apoyarte con algún compañero únicamente para hacer la prueba y entender el potencial de la integración.</li>
+        <li>Acceder a <strong>Google Docs</strong> y principalmente a <strong>Google Sheets</strong> para investigar cómo usar <strong>Gemini</strong> dentro de esas herramientas.</li>
+        <li>Aprender a sacarle el jugo a Gemini en ofimática: crear fórmulas, resumir tablas, limpiar datos, generar textos, detectar errores y convertir información en decisiones.</li>
+        <li><strong>Ejercicio práctico:</strong> tomar una hoja con datos reales o de prueba, pedirle a la IA insights, una tabla ordenada, una fórmula útil y un resumen ejecutivo.</li>
+      </ul>
+      <div class="vs-tag">Equivalente dev: Automatización de hojas, análisis de datos y generación de reportes</div>
+      <div class="card-icon">
+        <svg class="icon" width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="9" y="8" width="34" height="36" rx="4" stroke="#06b6d4" stroke-width="1.8" fill="none"/>
+          <line x1="9" y1="18" x2="43" y2="18" stroke="#06b6d4" stroke-width="1.4"/>
+          <line x1="9" y1="28" x2="43" y2="28" stroke="#06b6d4" stroke-width="1.4" opacity="0.7"/>
+          <line x1="9" y1="38" x2="43" y2="38" stroke="#06b6d4" stroke-width="1.4" opacity="0.45"/>
+          <line x1="20" y1="8" x2="20" y2="44" stroke="#06b6d4" stroke-width="1.4" opacity="0.7"/>
+          <line x1="32" y1="8" x2="32" y2="44" stroke="#06b6d4" stroke-width="1.4" opacity="0.45"/>
+          <path d="M17 24 L22 33 L29 20 L35 32" stroke="#06b6d4" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  Roadmap de Skills de IA · <span>Equipos No Desarrolladores</span> · v1.2
+</footer>
+
+</body>
+</html>
